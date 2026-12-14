@@ -1,0 +1,41 @@
+Validated 12 dated files by SHA-256
+S20 662.43 km² 933 ways 5 OSM errors
+ZSSS 2 runways 170.81 km² [[121.27359, 31.10019], [121.39488, 31.2955]]
+ZSPD 5 runways 279.72 km² [[121.72325, 31.0363], [121.90985, 31.24708]]
+zones 18858
+osm 80355
+2433 188779
+2435 457215
+3D-GloBFP 457215 [  4.38776633   8.24656633   9.83756633  15.18689967  23.22569967
+  40.917393    54.61527967  83.765701   338.052233  ]
+Protected zones 596
+Merged 376345 {'osm_polygons': 80355, 'remote_polygons': 457215, 's20_km2': 662.431, 'coverage_envelope_km2': 1072.002, 'satellite_overlaps_removed': 95896}
+After masks 309500 red 116866 blue 3860
+Candidate families Counter({'garden': 65859, 'lane': 52532, 'slab_red': 49217, 'slab_flat': 31310, 'stepped': 21537, 'slab_gray': 17926, 'manuf': 16336, 'campus': 13334, 'podium': 12119, 'tower': 10907, 'shop': 6934, 'office': 6026, 'point': 3877, 'metal': 1306, 'heritage': 280}) unique 1241
+Shared prototypes 424
+KEPT 287824 sites 1200 missing details set()
+{'osm_polygons': 80355, 'remote_polygons': 457215, 's20_km2': 662.431, 'coverage_envelope_km2': 1072.002, 'satellite_overlaps_removed': 95896, 'two_season_green_water_rejected': 12998, 'matched_satellite_heights': 69234, 'post_mask_candidates': 309500, 'row_height_smoothed_candidates': 68517, 'neighbour_tag_transfers': 486, 'airport_height_priors': 4169, 'geometric_rejections': 2827, 'overlap_rejections': 18849, 'footprint_area_km2': 153.14, 'fit_abs_height_error_pct_p50_p90_p99': [3.27, 8.53, 18.63]}
+Counter({'garden': 61495, 'lane': 48416, 'slab_red': 47292, 'slab_flat': 29056, 'stepped': 19908, 'slab_gray': 16942, 'manuf': 14781, 'campus': 12095, 'podium': 11164, 'tower': 10073, 'shop': 6149, 'office': 5558, 'point': 3426, 'metal': 1199, 'heritage': 270}) Counter({1: 270459, 0: 6938, 2: 5776, 6: 3640, 3: 552, 4: 458, 5: 1})
+Pudong farmhouses {'locations': 6239, 'previously_over_14m': 432, 'previously_over_25m': 35, 'red_roof_evidence': 4611, 'size_classes': 40, 'templates': 75, 'fit_height_p10_p50_p90_m': [7.21, 7.81, 9.86], 'mean_roof_fit_pct': 91.56}
+Replaced 89 with 50 {'lions': 1, 'lester': 2, 'ming': 7, 'sunac': 4, 'ascott': 3, 'centre': 1, 'aia': 2, 'raffles': 1, 'soho': 1, 'hub': 6, 'paradise': 2, 'hongqiao': 5, 'ftz': 3, 'cargo': 6, 'pudong': 5, 'station': 1}
+Trimmed roofs near sensitive boundaries [6195, 62706, 174063, 245098]
+District counts {'S20': {'placements': 236985, 'lite': 163113, 'named': 22, 'individual': 752, 'tag_or_published': 6282}, 'NorthBund': {'placements': 1460, 'lite': 996, 'named': 21, 'individual': 134, 'tag_or_published': 134}, 'ZSSS': {'placements': 53213, 'lite': 32527, 'named': 14, 'individual': 284, 'tag_or_published': 949, 'outside_s20': 37035, 'approaches_1500': {'placements': 19113, 'lite': 11183, 'named': 1, 'individual': 112, 'tag_or_published': 13}}, 'ZSPD': {'placements': 13765, 'lite': 5357, 'named': 15, 'individual': 258, 'tag_or_published': 3, 'outside_s20': 13765, 'approaches_1500': {'placements': 4690, 'lite': 1710, 'named': 4, 'individual': 117, 'tag_or_published': 1}}}
+Building masks full 287785
+Roof points not covered by raster pass: 10
+Roof points not covered by raster pass: 168
+full 13622 284857 503.078
+Building masks lite 190024
+Roof points not covered by raster pass: 3
+Roof points not covered by raster pass: 124
+lite 13908 286754 457.199
+Offline snapshot: 9 files, byte-identical
+build/full 2357 models
+build/full scene exported
+build/lite 2223 models
+build/lite scene exported
+full project: 16720 files, byte-identical
+full Windows ZIP: 16720 files, byte-identical
+SourceIndex sha256 a8a3102d0e218a586aa0afa021e97af95d7c10b0fc24605e4d4874dd12594f89
+lite project: 15782 files, byte-identical
+lite Windows ZIP: 15782 files, byte-identical
+SourceIndex sha256 c1a91fa1abd10a6fefa9b7429c11efed146c559e4038fe393d9d0b6fc8eb744b

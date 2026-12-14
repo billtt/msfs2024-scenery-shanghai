@@ -1,0 +1,18 @@
+test_aligned_nearby_apartments (test_scene.Neighbours.test_aligned_nearby_apartments) ... ok
+test_airfields_and_approaches (test_scene.Shanghai.test_airfields_and_approaches) ... ok
+test_coverage_and_density (test_scene.Shanghai.test_coverage_and_density) ... ok
+test_focus_geometry (test_scene.Shanghai.test_focus_geometry) ... ok
+test_landmark_exclusion (test_scene.Shanghai.test_landmark_exclusion) ... ok
+test_lighting_and_windows (test_scene.Shanghai.test_lighting_and_windows) ... ok
+test_masks (test_scene.Shanghai.test_masks) ... ok
+test_minimal_sdk (test_scene.Shanghai.test_minimal_sdk) ... ok
+test_pudong_homes (test_scene.Shanghai.test_pudong_homes) ... ok
+test_spatial_round_trip (test_scene.Shanghai.test_spatial_round_trip) ... ok
+test_switchable_groups (test_scene.Shanghai.test_switchable_groups) ... ok
+test_triangle_winding_and_lods (test_scene.Shanghai.test_triangle_winding_and_lods) ... ok
+test_unique_profiles (test_scene.Shanghai.test_unique_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 8.335s
+
+OK

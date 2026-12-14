@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+reports/locations.csv text eol=crlf
+*.npz binary
+*.gz binary
+*.jpg binary
+*.png binary

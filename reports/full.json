@@ -1,0 +1,76 @@
+{
+  "mode": "full",
+  "placements": 287785,
+  "samscene_default": 287784,
+  "focus_groups": 16,
+  "paired_focus_masks": 43,
+  "lighting_profile_counts": [
+    5,
+    14308,
+    24648,
+    26474,
+    32440,
+    38808,
+    27120,
+    23326,
+    10215,
+    13504,
+    9094,
+    13219,
+    16349,
+    25140,
+    13135
+  ],
+  "models": 2357,
+  "models_lod": 7071,
+  "unique_sites": 1224,
+  "osm_shapes": 75060,
+  "masks": 13622,
+  "keepout_intersections": 0,
+  "uncovered_pivots": 0,
+  "height_sources": {
+    "1": 264190,
+    "0": 6925,
+    "2": 5775,
+    "4": 458,
+    "3": 548,
+    "6": 9845,
+    "5": 6,
+    "7": 38
+  },
+  "families": {
+    "office": 5553,
+    "stepped": 19880,
+    "slab_gray": 16897,
+    "shop": 6134,
+    "slab_red": 46978,
+    "garden": 58598,
+    "podium": 11161,
+    "slab_flat": 28934,
+    "heritage": 272,
+    "metal": 1201,
+    "tower": 10066,
+    "point": 3421,
+    "manuf": 14778,
+    "campus": 12097,
+    "lane": 45576,
+    "village": 6239
+  },
+  "mean_triangles": [
+    168.56,
+    38.75,
+    12.9
+  ],
+  "max_vertices": [
+    23940,
+    4626,
+    140
+  ],
+  "roof_height_percentiles_m": [
+    9.4,
+    15.6,
+    38.9,
+    81.4,
+    323.0
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "full": {
+    "placements": 287785,
+    "unique_models": 2357,
+    "models_with_one_placement": 1227,
+    "model_lod_files": 7071,
+    "project_files": 16720,
+    "source_bytes": 214635134,
+    "shared_png_count": 3,
+    "shared_png_bytes": 1100440,
+    "sum_individual_roof_projections_km2": 148.926,
+    "occupied_1km_cells": 1016,
+    "peak_positions_per_1km_cell": 1310,
+    "total_triangles_if_all_same_lod": [
+      48507718,
+      11150323,
+      3713691
+    ],
+    "mean_triangles_per_instance": [
+      168.56,
+      38.75,
+      12.9
+    ]
+  },
+  "lite": {
+    "placements": 190024,
+    "unique_models": 2223,
+    "models_with_one_placement": 1228,
+    "model_lod_files": 6669,
+    "project_files": 15782,
+    "source_bytes": 175414621,
+    "shared_png_count": 3,
+    "shared_png_bytes": 1100440,
+    "sum_individual_roof_projections_km2": 135.806,
+    "occupied_1km_cells": 1007,
+    "peak_positions_per_1km_cell": 548,
+    "total_triangles_if_all_same_lod": [
+      38022600,
+      8769669,
+      2380417
+    ],
+    "mean_triangles_per_instance": [
+      200.09,
+      46.15,
+      12.53
+    ]
+  },
+  "lite_vs_full": {
+    "fewer_instances_pct": 33.97,
+    "retained_projected_roof_area_pct": 91.19,
+    "fewer_triangles_if_all_same_lod_pct": [
+      21.62,
+      21.35,
+      35.9
+    ]
+  },
+  "note": "Nadir LOD0 roof projections include overhangs. Per-site totals, before subtracting overlaps between buildings. Triangle counts assume every instance at the same detail level. These are not frame times or simulator memory measurements."
+}

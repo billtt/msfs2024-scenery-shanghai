@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>上海 · 外环与两场建筑预览</title>
+<style>
+:root{color-scheme:dark;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#f6f7ef;background:#122028;--line:#e5f6ff28;--panel:rgba(15,29,36,.94);--accent:#b3e8d4;--soft:#aac4c7;--gold:#f8cd85}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}button,select,input{font:inherit;color:inherit}button,select,a,input[type=checkbox]{cursor:pointer}button,select{border:none;background:transparent}button:hover,select:hover{background:#314a52}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button{border-radius:7px;min-height:32px;padding:6px 11px;white-space:nowrap}button[aria-pressed=true],button.primary{background:#daefe6;color:#142f33;font-weight:550}button.primary:hover{background:#aee9d9}button:disabled{opacity:.5;cursor:default}canvas{display:block}#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}[hidden]{display:none!important}
+header,.panel,footer,#loading,.card,#lightbox{position:fixed;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 26px #07131630;backdrop-filter:blur(16px);border-radius:13px}
+header{top:16px;left:16px;right:16px;padding:11px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.06em}h1 small{font-size:10px;letter-spacing:.17em;color:var(--accent);display:block;margin-bottom:2px}
+nav,.tool,.switch,.actions,form,.row,.pair,.card,#lightbox,dialog h2{display:flex;gap:6px;align-items:center}nav{gap:12px;flex-wrap:wrap}.switch,select,.outline{border:1px solid var(--line);border-radius:9px;padding:3px}.switch{gap:2px}select{padding:9px;background:#1a3039;max-width:235px;text-overflow:ellipsis}.outline{padding:8px 12px}.tool{gap:4px}
+#manage{color:var(--accent);border-color:#a6dccb4d}.panel{bottom:70px;right:16px;padding:10px;width:236px}#mini{width:100%;height:auto;cursor:crosshair;touch-action:none;border-radius:6px}
+#coords{font-variant-numeric:tabular-nums;color:var(--accent);margin-top:7px;display:block;text-align:center;font-size:12px}
+form{margin-top:8px}form input{border:1px solid var(--line);background:#22383f;padding:7px;border-radius:6px;min-width:0;width:100%;font-size:12px}
+form button,dialog form button,.muted{background:#35555b;padding:5px 9px}form button{font-size:12px}
+#notice,#fileNotice{color:var(--gold);display:block;font-size:12px;overflow-wrap:anywhere}#notice:not(:empty),#fileNotice:not(:empty){margin-top:8px}
+footer{left:16px;bottom:14px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:12px;color:var(--soft)}
+footer strong{font-weight:500;color:#f6faf4}#loading{left:50%;top:50%;transform:translate(-50%,-50%);padding:20px;max-width:90%;line-height:1.7}
+.card{left:16px;bottom:70px;max-width:calc(100% - 296px);padding:13px 14px;gap:14px;font-size:13px;line-height:1.7;flex-wrap:wrap}
+#picked{white-space:pre-line;font-variant-numeric:tabular-nums}#picked::first-line{font-weight:600;color:var(--accent);font-size:14px}
+#lightbox{top:calc(var(--bottom,80px) + 9px);right:16px;padding:6px 9px 6px 14px;font-size:12px;color:var(--soft);gap:10px;border-radius:11px}
+#lightbox button{padding:4px 10px;min-height:25px}#lightbox label{display:flex;gap:6px;align-items:center}input{accent-color:var(--accent)}input[type=range]{width:79px}#level{min-width:39px;text-align:right;font-variant-numeric:tabular-nums}
+dialog{background:#172c33;max-width:min(95%,520px);max-height:88dvh;padding:20px 22px;border-radius:18px;color:#ebf2f3;border:1px solid var(--line);line-height:1.65;box-shadow:0 20px 70px #030d1590}dialog h2{margin:0;font-size:18px;justify-content:space-between}dialog h3{color:var(--accent);font-size:13px;margin:14px 0 4px}
+dialog p{margin:9px 0}dialog::backdrop{background:#03101899;backdrop-filter:blur(3px)}dialog a{color:var(--accent)}dialog small{font-size:12px;color:var(--soft)}dialog .close{color:var(--soft);font-size:18px;padding:2px 10px}
+#settings{width:min(94vw,624px);max-width:94vw;font-size:13px}#settings .actions{margin:8px 0;flex-wrap:wrap}
+#groupList{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}#groupList h3{grid-column:1/-1}
+.row{justify-content:space-between;padding:5px 0;border-bottom:1px solid #e5f6ff14;font-size:13px;min-width:0}.row label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:auto}
+.row input{margin:0;width:16px;height:16px;flex:none}.row input:not(:checked)+span{color:var(--gold)}.row button{padding:3px 6px;color:var(--soft);font-size:12px;min-height:26px}.row span{overflow-wrap:anywhere}
+#hiddenList{overflow-y:auto;max-height:135px}.legend{color:var(--gold)}.choices{color:var(--soft);font-size:12px;line-height:1.75}
+#settings .bottom{position:sticky;bottom:-20px;background:#172c33;border-top:1px solid var(--line);margin:7px 0 -10px;justify-content:flex-end;padding:11px 0 9px}#restoreRows{margin-right:auto;color:var(--accent)}#selectionSummary{font-size:12px;color:var(--accent);margin-left:auto}kbd,code{font:inherit;font-variant-numeric:tabular-nums;border-radius:4px;background:#eefbff13;padding:1px 5px}
+@media(max-width:1000px){header{gap:7px;align-items:center}nav{gap:6px}header h1 small{display:none}header h1{font-size:15px}header,button,select{font-size:13px}.panel{width:201px;bottom:70px}footer{flex-wrap:wrap;gap:4px 12px}.hint{display:none}.card{max-width:calc(100% - 249px)}select{max-width:182px}button{padding:6px 8px}}
+@media(max-width:740px){header{top:8px;left:8px;right:8px;padding:8px 10px;gap:5px}header h1{font-size:14px;display:none}header,button,select{font-size:12px}button{min-height:29px;padding:5px 8px}.outline{padding:7px 9px}.switch{padding:2px}nav{width:100%;gap:5px}.panel{bottom:62px;right:8px;width:146px;padding:6px}#coords{font-size:10px}.panel form{display:none}.card{left:8px;bottom:62px;max-width:calc(100% - 172px);font-size:12px;gap:6px;padding:9px}#picked::first-line{font-size:12px}footer{bottom:8px;left:8px;right:8px;padding:8px 10px;font-size:10px}.tool{gap:3px}select{max-width:163px;padding:7px}.credit{display:none}#groupList{grid-template-columns:1fr}#lightbox{right:8px;font-size:11px;padding:4px 6px;gap:5px}#lightbox button{padding:4px 6px;font-size:11px}input[type=range]{width:55px}dialog{padding:14px}}
+@media(max-width:540px){nav{justify-content:space-between}.tool{order:0}.mode{order:3}.density{order:4}#manage{order:1}#about{order:5}header select{width:calc(100vw - 207px);max-width:192px}#lightbox{left:8px;justify-content:space-between}.panel{width:136px}.card{max-width:calc(100% - 157px)}#selectionSummary{width:100%}#settings .bottom{justify-content:space-between}#restoreRows{margin-right:0}#lightbox .head{display:none}}
+@media(max-height:515px){.panel{display:none}.card{max-width:calc(100% - 30px);bottom:58px}footer{bottom:6px;padding:5px 9px}#lightbox{top:calc(var(--bottom) + 4px)}}
+#regions{position:fixed;pointer-events:none;inset:0;overflow:hidden}
+#regions canvas{position:absolute;inset:0;width:100%;height:100%}
+#regions button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#10242df2;border:1px solid #8ad7dc76;font-size:13px;line-height:1.6;box-shadow:0 5px 19px #07131633}
+#regions b{letter-spacing:.08em;color:var(--accent);font-weight:600;margin-right:6px}
+#regions #s20 b{color:var(--gold)}
+#regions button:hover{background:#345461}
+#regions button:focus-visible{outline:2px solid var(--accent)}
+#regions span{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);color:#bdd2d4;font-size:12px;white-space:nowrap;background:#10242ddd;padding:4px 12px;border-radius:6px}
+@media(max-width:740px){#regions button{font-size:11px;line-height:1.25;padding:5px 7px}#regions b{display:block;margin-right:0}#regions span{bottom:58px}}
+@media(max-width:460px){footer{display:none}.panel,.card{bottom:10px}#regions span{bottom:26px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="上海三维建筑，左键旋转，中键或右键平移，滚轮缩放"></canvas>
+<div id="regions" hidden>
+<canvas id="limits" aria-hidden="true"></canvas>
+<button id="s20" title="前往虹口北外滩"><b>S20</b>外环内</button>
+<button id="zsss" title="前往虹桥天地"><b>ZSSS</b>虹桥</button>
+<button id="zspd" title="前往上海东站"><b>ZSPD</b>浦东</button>
+<span>点地图进入街区 · 点区域名称查看代表建筑</span>
+</div>
+<header>
+<h1><small>S20 · ZSSS · ZSPD</small>上海建筑预览</h1>
+<nav aria-label="浏览设置">
+<div class="tool"><select id="location" aria-label="跳转街区">
+<optgroup label="上海外环内">
+<option value="0">浦东 · 住宅组团</option><option value="1">普陀 · 住宅区</option><option value="2">常熟路 · 瑞华公寓</option><option value="3">杨浦 · 宝地广场</option><option value="4">虹口 · 街区</option><option value="5">陆家嘴 · 地标留空</option><option value="6">徐汇 · 住宅区</option><option value="9">徐汇 · 里弄密度对比</option>
+</optgroup><option value="7">全域 · 外环与两场</option><option value="8" hidden>自选位置</option>
+</select><button id="reset">复位</button></div>
+<div class="switch mode" aria-label="时段"><button id="day" aria-pressed="true">日景</button><button id="night" aria-pressed="false">夜景</button></div>
+<div class="switch density" aria-label="密度"><button id="full" aria-pressed="true">完整</button><button id="lite" aria-pressed="false">轻量</button></div>
+<button class="outline" id="manage">兼容 · SamScene</button><button id="about">说明</button>
+</nav></header>
+<div id="lightbox" hidden>
+<span class="head">楼栋灯光</span><div class="switch">
+<button id="varied" aria-pressed="true" title="使用 SDK 工程的分栋亮度和色温">随机</button>
+<button id="uniform" aria-pressed="false" title="仅在预览中统一楼栋的亮度系数和色温">统一对比</button></div>
+<label>夜灯强度<input id="gain" type="range" min="35" max="190" value="100" step="1"><output id="level">100%</output></label>
+</div>
+<aside class="panel">
+<canvas id="mini" width="512" height="324" aria-label="外环和机场覆盖范围，点击任一街区跳转"></canvas>
+<span id="coords"></span>
+<form id="jump"><input id="position" aria-label="纬度、经度" placeholder="纬度, 经度" autocomplete="off"><button>前往</button></form>
+<span role="status" id="notice"></span>
+</aside>
+<div class="card" id="card" hidden><span id="picked" role="status"></span><div class="pair"><button class="muted" id="hideSite"></button><button id="dismiss" aria-label="关闭选中信息">×</button></div></div>
+<footer><strong id="count"></strong><span class="hint">左键旋转 · 中键或右键平移 · 滚轮缩放 · 点楼查看</span><span class="credit">© OpenStreetMap contributors · 3D-GloBFP</span><span>离线预览 · 非游戏截图</span></footer>
+<div id="loading" role="status">正在载入上海建筑和窗灯…</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<h2 id="settingsTitle">地景兼容设置<button class="close" id="closeSettings" aria-label="关闭兼容设置">×</button></h2>
+<p>勾选要由本插件放置的建筑。关闭组团会同时移除该组的自动建筑排除面。单独隐藏普通楼时，邻楼共用的排除面会保留。</p>
+<div class="actions"><button id="sam" class="outline">SamScene 预设</button><button id="allGroups" class="outline">全开组团</button><span id="selectionSummary"></span></div>
+<small>预设只关闭来福士。第三方实际覆盖随版本变化，可以点“看楼”逐处核对。</small>
+<div id="groupList"></div>
+<h3>单独隐藏的普通楼</h3><div id="hiddenList"></div>
+<div class="actions"><strong id="exportGain"></strong><button class="muted" id="defaultGain">恢复 100%</button></div>
+<p class="choices">导出后，把 <code>Selection.txt</code> 放在 Windows 工程的 <code>Build.cmd</code> 旁并重新构建。两种密度通用。文件会保留夜灯强度、楼栋开关和单栋避让。“统一对比”只在预览时生效，游戏仍按楼栋和住户区分灯光。刷新页面前请先导出。</p>
+<div class="actions bottom"><button id="restoreRows">恢复单栋</button><button id="loadConfig" class="outline">导入设置</button><input type="file" hidden id="file" accept=".txt,text/plain"><button id="export" class="primary">导出 Selection.txt</button></div>
+<div id="fileNotice" role="status"></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<h2 id="helpTitle">上海外环与两场周边 <small>0.2</small></h2>
+<p>这里显示本插件新增的建筑。模拟器、SamScene 和其他机场插件提供的地标、航站楼、灯光和植被在此留空。地面和跑道线仅示意方位，游戏中的曝光和显示距离会有差异。</p>
+<p>左键旋转，中键或右键拖动平移，滚轮缩放。轻点一栋楼查看估算高度或避让。点小地图可跳转，输入坐标请用 WGS84 纬度、经度。触屏可用双指移动和缩放。</p>
+<p>夜景默认按楼栋分配固定的明暗和冷暖变化。切到“统一对比”可统一楼栋系数，单户的窗灯差异仍保留。选“雅诗阁 · 北外滩发光字”可近看招牌。“夜灯强度”会随兼容设置导出。最亮的几档达到材质上限后，继续调高只会提亮较暗的楼。</p>
+<p>关闭的组团通过下拉菜单进入时仅作临时预览。点击“启用这组”才会改变导出的设置。SamScene 预设并不保证排除所有重复建筑。</p>
+<p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0<br>Che 等，<a href="https://zenodo.org/records/15487037" target="_blank" rel="noopener">3D-GloBFP</a> · CC BY 4.0<br>Contains modified Copernicus Sentinel data (2026).</p>
+<form method="dialog"><button>返回城区</button></form>
+</dialog>
+<script>
+/* THREE_LICENSE */
+window.SHANGHAI={meta:/* META */,binary:"@@BINARY@@",base:"@@BASE@@",albd:"@@ALBD@@",emis:"@@EMIS@@"};
+/* JS */
+</script>
+</body>
+</html>

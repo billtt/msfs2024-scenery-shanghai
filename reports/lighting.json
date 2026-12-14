@@ -1,0 +1,125 @@
+{
+  "scope": "SDK default placements. Linear glTF emission multipliers before texture and exposure. Warm R/B > 1.25, cool B/R > 1.13. The nearest neighbour statistics are per location, with one neighbour per site.",
+  "matching_LODs": true,
+  "matching_full_lite_sites": 190024,
+  "full": {
+    "sites": 287784,
+    "profiles": 15,
+    "tones": {
+      "cool": 96582,
+      "warm": 177979,
+      "neutral": 13223
+    },
+    "coefficient_p10_p50_p90": [
+      0.079,
+      0.3246,
+      0.8074
+    ],
+    "city_mean": 0.329868,
+    "nearest_site_other_profile_pct": 87.56,
+    "nearest_site_same_shape": 31959,
+    "other_profile_for_same_shape_nearest_pct": 64.14
+  },
+  "lite": {
+    "sites": 190023,
+    "profiles": 15,
+    "tones": {
+      "cool": 65974,
+      "warm": 114729,
+      "neutral": 9320
+    },
+    "coefficient_p10_p50_p90": [
+      0.079,
+      0.3246,
+      0.8074
+    ],
+    "city_mean": 0.344187,
+    "nearest_site_other_profile_pct": 87.92,
+    "nearest_site_same_shape": 23973,
+    "other_profile_for_same_shape_nearest_pct": 64.49
+  },
+  "by_group": {
+    "lions": [
+      0.8074
+    ],
+    "lester": [
+      0.2337,
+      0.3246
+    ],
+    "ming": [
+      0.3246,
+      0.5282,
+      0.2337,
+      0.4182,
+      0.1585,
+      0.3328,
+      0.6206
+    ],
+    "sunac": [
+      0.5282,
+      0.5171,
+      0.4182,
+      0.3328
+    ],
+    "ascott": [
+      0.86,
+      0.6206,
+      0.8074
+    ],
+    "centre": [
+      0.86
+    ],
+    "aia": [
+      0.86,
+      0.86
+    ],
+    "raffles": [
+      0.86
+    ],
+    "soho": [
+      0.6206
+    ],
+    "hub": [
+      0.3328,
+      0.3246,
+      0.3246,
+      0.1585,
+      0.8451,
+      0.6206
+    ],
+    "paradise": [
+      0.8074,
+      0.6206
+    ],
+    "hongqiao": [
+      0.1585,
+      0.2129,
+      0.2129,
+      0.8074,
+      0.6206
+    ],
+    "ftz": [
+      0.6206,
+      0.3328,
+      0.3246
+    ],
+    "cargo": [
+      0.1585,
+      0.2129,
+      0.2337,
+      0.1585,
+      0.3328,
+      0.2129
+    ],
+    "pudong": [
+      0.2129,
+      0.5282,
+      0.5171,
+      0.3328,
+      0.5171
+    ],
+    "station": [
+      0.3328
+    ]
+  }
+}

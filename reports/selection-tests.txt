@@ -1,0 +1,24 @@
+Viewer -> Build.ps1 import
+SH24 c09a79cacb0d48b8
+off ming
+off ftz
+hide 10084
+gain 75
+Validating Full
+Verified source files: 16713 | Variant: full | Buildings: 287785
+Reading Selection-viewer.txt
+Night light gain: 75%
+Disabled groups: ftz, ming | Individual exclusions requested: 1
+Adjusted 7071 glTF files using 15 lighting profiles.
+Prepared variant | Buildings: 287774 | Polygons: 13616 | Hidden: 1
+
+PASS, custom group pairs, hidden site and brightness preserved. No SDK run.
+Validating Lite
+Verified source files: 15775 | Variant: lite | Buildings: 190024
+Reading Selection-viewer.txt
+Night light gain: 75%
+Disabled groups: ftz, ming | Individual exclusions requested: 1
+Adjusted 6669 glTF files using 15 lighting profiles.
+Prepared variant | Buildings: 190013 | Polygons: 13902 | Hidden: 1
+
+PASS, custom group pairs, hidden site and brightness preserved. No SDK run.

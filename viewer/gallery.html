@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海 · 城区灯光与飞行视角</title>
+<style>
+:root{color-scheme:dark;background:#0c171c;color:#eef6f1;--dim:#98afb4;--mint:#bce7d7;--line:#30454d;--pos:48%;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1464px,94vw)}
+header,nav,.row,.controls,.caption,.fields,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0 17px;border-bottom:1px solid var(--line);font-size:13px}
+header span{font-variant-numeric:tabular-nums;letter-spacing:.15em;color:var(--mint);font-weight:600}
+header div,small,.caption,footer{font-size:13px;color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,2.7vw,31px);letter-spacing:.05em;font-weight:590}
+nav{padding:19px 0 16px}
+nav .row{gap:20px}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{font:inherit;cursor:pointer;color:inherit;background:#1a2a31;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+select{font-size:14px;max-width:200px}
+button:hover,select:hover{background:#263d47;border-color:#73868b}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true]{color:#0c2823;background:var(--mint);font-weight:550}
+#stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;width:100%;border-radius:12px;background:#172b32;user-select:none}
+#stage img{display:block;object-fit:cover;position:absolute;inset:0;width:100%;height:100%;}
+#left{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#stage:has(:focus-visible){outline:2px solid var(--mint);outline-offset:4px}
+#divider{position:absolute;left:var(--pos);height:100%;background:#e6f2e9;width:2px;pointer-events:none;transform:translateX(-50%);box-shadow:0 0 9px #0c171c}
+#divider:after{content:"‹ ›";white-space:nowrap;font:600 22px/38px system-ui;position:absolute;left:1px;top:50%;width:38px;height:38px;border-radius:50%;background:#f4f7ef;color:#13252d;text-align:center;transform:translate(-50%,-50%);box-shadow:0 1px 16px #06141999}
+#stage .label{line-height:1;font-size:13px;position:absolute;top:16px;padding:9px 13px;background:#0b181ee6;border-radius:6px;pointer-events:none;color:#e7f5f0}
+#a{left:16px}#b{right:16px}
+#status{position:absolute;top:45%;width:100%;text-align:center;pointer-events:none}
+.controls{margin:15px 0}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+#tabs button{font-size:13px;padding:6px 11px}
+#mode{color:#aecad0;font-size:13px}
+.caption{align-items:start;padding-bottom:22px}
+.caption p{font-size:14px;color:#c0cfd2;line-height:1.7}
+#coords{font-variant-numeric:tabular-nums;white-space:nowrap;color:#a9c8c8}
+main{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:25px}
+aside{background:#101f26;border:1px solid #273c45;border-radius:12px;padding:6px;align-self:start}
+#strip{overflow:auto;max-height:calc(min(94vw - 277px,1187px)*.5625 - 14px);padding:3px;scrollbar-color:#46656a #13232a;scrollbar-width:thin}
+#strip button{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:500;text-align:left;padding:7px;width:100%;border:none;background:none;color:#bacace}
+#strip button[aria-pressed=true]{background:#224140;color:#e3fff2}
+#strip button:hover{background:#233941;color:white}
+#strip img{width:72px;border-radius:5px;aspect-ratio:16/9;object-fit:cover;background:#162d36}
+#strip h2{font-size:12px;color:var(--mint);margin:17px 7px 5px;text-transform:uppercase;letter-spacing:.1em}
+#strip h2:first-child{margin-top:6px}
+footer{font-size:12px;padding:16px 0 30px;border-top:1px solid var(--line);line-height:1.8}
+footer p{max-width:920px}.fields{gap:6px}
+#prev,#next{padding:7px 12px}
+#count{font-size:12px;font-variant-numeric:tabular-nums;color:#aac0c5}
+[hidden]{display:none!important}
+@media(max-width:1000px){main{display:block}aside{margin-bottom:20px}#strip{display:flex;overflow:auto;gap:2px;max-height:none}#strip button{display:block;flex:none;width:126px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;padding:6px}#strip img{display:block;width:100%;margin-bottom:4px}#strip h2{display:none}#mode{display:none}header div{display:none}.caption{padding-bottom:14px}footer{align-items:start;flex-wrap:wrap}}
+@media(max-width:680px){header{padding:13px 0 11px}header span{font-size:11px;letter-spacing:.06em}nav{flex-wrap:wrap;gap:9px;padding:12px 0}nav .row{justify-content:space-between;width:100%}.fields{width:100%;gap:7px}select{max-width:100%;flex:1;min-width:0;padding:7px;font-size:13px}.controls,.caption{align-items:start;flex-wrap:wrap;margin:11px 0 0;gap:6px}#stage .label{font-size:11px;padding:7px 8px;top:9px}#a{left:9px}#b{right:9px}.caption p{font-size:13px}.caption #coords{font-size:12px}#tabs button{font-size:12px;padding:6px 9px}#tabs{gap:5px}#divider:after{width:29px;height:29px;font-size:17px;line-height:28px}#stage{border-radius:8px}#strip button{width:106px}footer{font-size:11px}}
+</style>
+</head>
+<body>
+<header><span>上海　/　S20　·　ZSSS　·　ZSPD</span><div>MSFS 2024　·　0.2.0　/　地景工程渲染</div><a href="../dist/Shanghai-S20-Preview.html">打开三维查看器 ↗</a></header>
+<nav>
+<div class="row"><h1 id="title">上海建筑</h1><span id="count"></span></div>
+<div class="fields"><select id="location" aria-label="选择机位"></select><button id="prev" aria-label="上一处">←</button><button id="next" aria-label="下一处">→</button></div>
+</nav>
+<main>
+<section>
+<div id="stage">
+<img id="right" alt="" draggable="false">
+<img id="left" alt="" draggable="false">
+<div id="divider"></div><span class="label" id="a"></span><span class="label" id="b"></span>
+<input id="split" type="range" min="0" max="100" step="0.25" value="48" aria-label="左右拖动比较同机位画面">
+<div id="status" role="status"></div>
+</div>
+<div class="controls"><div id="tabs"></div><span id="mode"></span></div>
+<div class="caption"><p id="note"></p><span id="coords"></span></div>
+</section>
+<aside><div id="strip" aria-label="机位列表"></div></aside>
+</main>
+<footer><p>Blender 离线渲染，地面与树木仅供方位参照。画面展示全部可选建筑，来福士在 SamScene 预设中默认关闭。实际亮度、地形和显示距离以游戏为准。<br>© OpenStreetMap contributors · 3D-GloBFP · Contains modified Copernicus Sentinel data (2026).</p><a href="../windows/SOURCES.md">资料与许可 ↗</a></footer>
+<script>
+const rows=/* PANELS */
+const $=id=>document.getElementById(id)
+const label={night:'夜景',day:'日景',uniform:'统一灯色','lite-day':'轻量日景','lite-night':'轻量夜景'}
+const route=$('location'), stage=$('stage')
+const controls=[],groups={}
+let chosen=-1
+function src(row,key){return row.key+'-'+key+'.png'}
+function split(){
+  const pos=Number($('split').value)
+  stage.style.setProperty('--pos',pos+'%')
+  $('a').hidden=pos<22
+  $('b').hidden=pos>78
+}
+$('split').oninput=split
+function select(n){
+  n=(n+rows.length)%rows.length
+  const row=rows[n]
+  if(!row)return
+  if(chosen!==-1)controls[chosen].setAttribute('aria-pressed','false')
+  chosen=n
+  const options=row.options
+  const tabs=$('tabs')
+  tabs.replaceChildren()
+  $('status').textContent=''
+  const choices=[]
+  function add(title,right,left=null,caption='',other=''){
+    const button=document.createElement('button')
+    button.textContent=title
+    button.onclick=()=>{
+      for(const b of choices)b.setAttribute('aria-pressed',String(button===b))
+      const compare=!!left
+      $('status').textContent=''
+      $('right').src=src(row,right)
+      $('right').alt=row.name+' · '+label[right]
+      if(compare){
+        $('left').src=src(row,left)
+        $('left').alt=row.name+' · '+label[left]
+      }else $('left').removeAttribute('src')
+      for(const id of ['split','left','divider','a','b'])$(id).hidden=!compare
+      $('mode').replaceChildren()
+      if(compare){
+        $('a').textContent=caption
+        $('b').textContent=other
+        $('split').value=48
+        split()
+        $('mode').textContent='左右拖动，或用方向键移动分隔线'
+      }else{
+        const link=document.createElement('a')
+        link.textContent='查看原图 ↗'
+        link.href=src(row,right)
+        link.target='_blank'
+        link.rel='noopener'
+        $('mode').append(link)
+      }
+    }
+    choices.push(button)
+    tabs.append(button)
+  }
+  if(options.includes('uniform'))add('楼栋灯光','night','uniform','统一楼栋系数','随机明暗与冷暖')
+  if(options.includes('lite-day'))add('日景密度','day','lite-day','轻量版','完整版')
+  if(options.includes('lite-night'))add('夜景密度','night','lite-night','轻量版','完整版')
+  if(options.includes('night')&&options.includes('day'))add('昼夜对照','night','day','日景','夜景')
+  for(const k of options){
+    if(!k.startsWith('lite-'))add(label[k],k)
+  }
+  choices[0].click()
+  route.value=String(n)
+  controls[n].setAttribute('aria-pressed','true')
+  const strip=$('strip'),key=controls[n]
+  if(strip.scrollWidth>strip.clientWidth+1)strip.scrollLeft=key.offsetLeft-strip.offsetLeft-strip.clientWidth*.45
+  else strip.scrollTop=key.offsetTop-strip.offsetTop-strip.clientHeight*.4
+  $('title').textContent=row.name
+  $('note').textContent=row.note
+  $('coords').textContent=row.coordinates
+  $('count').textContent=String(n+1).padStart(2,'0')+' / '+rows.length
+  document.title=row.name+' · 上海建筑预览'
+}
+for(const id of ['left','right']){
+  $(id).onerror=()=>{if($(id).hasAttribute('src'))$('status').textContent='预览图未找到，请保持 PNG 与本页在同一目录。'}
+}
+rows.forEach((row,i)=>{
+  if(!groups[row.area]){
+    const group=document.createElement('optgroup')
+    groups[row.area]=group
+    group.label=row.area
+    route.append(group)
+    const h=document.createElement('h2')
+    h.textContent=row.area
+    $('strip').append(h)
+  }
+  groups[row.area].append(new Option(row.name,String(i)))
+  const b=document.createElement('button'),thumb=document.createElement('img')
+  thumb.loading='lazy'
+  thumb.decoding='async'
+  thumb.alt=''
+  thumb.src=row.thumbnail||src(row,row.options[0])
+  b.append(thumb,document.createTextNode(row.name))
+  b.onclick=()=>select(i)
+  b.setAttribute('aria-pressed','false')
+  $('strip').append(b)
+  controls.push(b)
+})
+$('prev').onclick=()=>select(chosen-1)
+$('next').onclick=()=>select(chosen+1)
+route.onchange=()=>select(Number(route.value))
+select(Math.max(0,rows.findIndex(r=>r.key===location.hash.slice(1))))
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Slider, uniform / varied night pair OK.
+All 42 camera positions loaded. Tested day, night, light intensity and density pairs, previous/next, and phone layout.

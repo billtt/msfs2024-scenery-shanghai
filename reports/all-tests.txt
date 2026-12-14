@@ -1,0 +1,48 @@
+test_aligned_nearby_apartments (test_scene.Neighbours.test_aligned_nearby_apartments) ... ok
+test_airfields_and_approaches (test_scene.Shanghai.test_airfields_and_approaches) ... ok
+test_coverage_and_density (test_scene.Shanghai.test_coverage_and_density) ... ok
+test_focus_geometry (test_scene.Shanghai.test_focus_geometry) ... ok
+test_landmark_exclusion (test_scene.Shanghai.test_landmark_exclusion) ... ok
+test_lighting_and_windows (test_scene.Shanghai.test_lighting_and_windows) ... ok
+test_masks (test_scene.Shanghai.test_masks) ... ok
+test_minimal_sdk (test_scene.Shanghai.test_minimal_sdk) ... ok
+test_pudong_homes (test_scene.Shanghai.test_pudong_homes) ... ok
+test_spatial_round_trip (test_scene.Shanghai.test_spatial_round_trip) ... ok
+test_switchable_groups (test_scene.Shanghai.test_switchable_groups) ... ok
+test_triangle_winding_and_lods (test_scene.Shanghai.test_triangle_winding_and_lods) ... ok
+test_unique_profiles (test_scene.Shanghai.test_unique_profiles) ... ok
+test_archives (test_windows.Shell.test_archives) ... ok
+test_extra_xml_rejected (test_windows.Shell.test_extra_xml_rejected) ... ok
+test_invalid_selection (test_windows.Shell.test_invalid_selection) ... ok
+test_missing_compiler (test_windows.Shell.test_missing_compiler) ... ok
+test_process (test_windows.Shell.test_process) ... ok
+test_wrong_checksum (test_windows.Shell.test_wrong_checksum) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 65.975s
+
+OK
+Verified source files: 16713 | Variant: full | Buildings: 287785
+SamScene Shanghai City Times preset.
+Night light gain: 100%
+Disabled groups: raffles | Individual exclusions requested: 0
+Source checksums passed. CheckOnly did not run the simulator.
+Verified source files: 16713 | Variant: full | Buildings: 287785
+Reading <project>/Selection.txt
+Night light gain: 75%
+Disabled groups: ftz, ming | Individual exclusions requested: 2
+Adjusted 7071 glTF files using 15 lighting profiles.
+Prepared variant | Buildings: 287773 | Polygons: 13616 | Hidden: 2
+
+Verified source files: 15775 | Variant: lite | Buildings: 190024
+SamScene Shanghai City Times preset.
+Night light gain: 100%
+Disabled groups: raffles | Individual exclusions requested: 0
+Source checksums passed. CheckOnly did not run the simulator.
+Verified source files: 15775 | Variant: lite | Buildings: 190024
+Reading <project>/Selection.txt
+Night light gain: 175%
+Disabled groups: ftz, ming | Individual exclusions requested: 2
+Adjusted 6669 glTF files using 15 lighting profiles.
+Already absent in Lite: 1
+Prepared variant | Buildings: 190013 | Polygons: 13902 | Hidden: 1

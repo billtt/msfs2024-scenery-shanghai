@@ -1,0 +1,7 @@
+sh24_aia_aia_18_LOD00.gltf {
+  code: 'UNSUPPORTED_EXTENSION',
+  message: "Cannot validate an extension as it is not supported by the validator: 'ASOBO_material_day_night_switch'.",
+  severity: 2,
+  pointer: '/extensionsUsed/0'
+}
+{"files":7071,"errors":0,"warnings":0,"info":{"UNSUPPORTED_EXTENSION":7071}}
