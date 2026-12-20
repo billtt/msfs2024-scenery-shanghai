@@ -1,8 +1,51 @@
 # 上海 S20、虹桥与浦东机场周边建筑 · MSFS 2024
 
-**0.2.0 · Windows SDK 工程和离线预览。** 覆盖上海外环内、虹桥和浦东机场周边，另为虹口北外滩等区域单独建模。两份工程均已通过离线检查，尚未在 Windows SDK 编译或在模拟器里实飞。
+## v0.3.0 进近优先版 · 可直接安装
 
-## 在 Windows 上安装
+**[下载主包](https://github.com/billtt/msfs2024-scenery-shanghai/releases/download/v0.3.0/Shanghai-S20-Approach-v0.3.0.zip)**　｜　[SamScene 可选补丁](https://github.com/billtt/msfs2024-scenery-shanghai/releases/download/v0.3.0/Shanghai-S20-SamScene-Patch-v0.3.0.zip)　｜　[发布说明与 SHA-256](https://github.com/billtt/msfs2024-scenery-shanghai/releases/tag/v0.3.0)
+
+1. 关闭 MSFS 2024，将同名旧包完整移出 Community。主包与 Full、Lite 共用包名，只保留一个版本。
+2. 解压主包，复制整个 `billtt-scenery-shanghai-s20` 文件夹到 Community。文件夹内应直接看到 `manifest.json`。无需 SDK。
+3. **仅在启用 SamScene Shanghai City Times 时**，另将补丁内的 `billtt-shanghai-samscene-poi-patch` 放到 Community。补丁按 2.1.0 制作，只含局部排除，未附带第三方模型或贴图。停用 SamScene 时也移出补丁，以免地标缺失。版本和加载顺序可能影响叠楼。
+
+本版以 0.2.1 本地试飞版为基准，保留全部 16 组 [50 处重点布点](reports/locations.csv)、1,190 个独立轮廓布点和 1,020 个估高至少 90 米的布点，类别有交集。沿用试飞版的夜间自发光倍率 1.5 和普通模型 LOD 阈值。同步重裁默认建筑排除面，主包由 22,304 面减少到 12,270 面。
+
+| 位置 | 试飞版布点 | 本版布点 | 保留率 |
+| --- | ---: | ---: | ---: |
+| 虹桥机场及进近区 | 4,832 | 4,832 | 100% |
+| 浦东机场及进近区 | 469 | 469 | 100% |
+| 距保护区边缘 0–3 km | 2,354 | 1,783 | 75.7% |
+| 3–7 km | 4,458 | 2,123 | 47.6% |
+| 7–12 km | 5,277 | 1,459 | 27.6% |
+| 超过 12 km | 5,573 | 815 | 14.6% |
+| **合计** | **22,963** | **11,481** | **50.0%** |
+
+保护区沿用两座机场的地理快照，覆盖场区周边约 4.5 km，以及 7 条跑道双向各 9 km 的延长线扇区，半宽从 1.28 km 增至 3.1 km。区外按距保护区的距离递减，以 500 米网格分配名额，格内优先保留高楼和大体量建筑。布点是模型放置次数，一处可能包含多栋楼。布点降幅不能直接换算为帧率提升，尤其在机场保护区内。
+
+### 复现 v0.3.0
+
+将下方 v0.2.0 Full SDK 压缩包完整解压到仓库根目录，保留 `SH24-Full/Optional`。从仓库根目录运行，输出目录 `build/Approach` 需事先移开。仅生成本版可使用 Python 3.11、NumPy 2.4.6、Shapely 2.2.0。编译时关闭模拟器，以下以 Steam 版、默认 SDK 路径为例。
+
+```powershell
+python -m unittest discover -s tests -p test_approach.py
+python -m tools.approach
+Push-Location build/Approach
+& 'C:\MSFS 2024 SDK\Tools\bin\fspackagetool.exe' "$PWD\ShanghaiS20.xml" -rebuild -nopause -forcesteam
+Pop-Location
+python -m tools.package_approach
+```
+
+打包命令核对编译后的布点、模型引用、排除范围和文件清单，在 `dist/v0.3.0` 输出两份 ZIP 和校验文件。安装后可运行 `python -m tools.verify_approach "你的 Community 路径"` 核对两个包。
+
+`data/approach-base.json.gz` 保存 0.2.1 已筛除冲突的布点编号（从 1 开始，对应 `sites.npz`）。`data/approach-patch.json.gz` 保存三份局部排除 XML。重建无需安装 SamScene。地理数据与许可见 [SOURCES.md](windows/SOURCES.md)。
+
+---
+
+## v0.2.0 Full、Lite SDK 工程和离线预览
+
+以下说明和对照图适用于 v0.2.0。两份工程覆盖上海外环内、虹桥和浦东机场周边，另为虹口北外滩等区域单独建模。
+
+### 在 Windows 上自行编译 Full 或 Lite
 
 **[下载 Full 工程 · 43.81 MB](https://github.com/billtt/msfs2024-scenery-shanghai/releases/download/v0.2.0/Shanghai-S20-Full-SDK.zip)**　｜　[下载 Lite 工程 · 38.47 MB](https://github.com/billtt/msfs2024-scenery-shanghai/releases/download/v0.2.0/Shanghai-S20-Lite-SDK.zip)　｜　[全部下载与说明](https://github.com/billtt/msfs2024-scenery-shanghai/releases/tag/v0.2.0)
 

@@ -1,0 +1,16 @@
+上海 S20 进近优先版 · MSFS 2024 · v0.3.0
+
+主包解压后，将整个 billtt-scenery-shanghai-s20 文件夹放到 Community。
+仅在同时使用 SamScene Shanghai City Times 时，再解压兼容补丁，
+将 billtt-shanghai-samscene-poi-patch 文件夹也放到 Community。
+每个文件夹里应直接看到 manifest.json 和 layout.json。无需 SDK。
+
+请先关闭模拟器，将同名旧包完整移出 Community，避免残留 BGL。
+主包与 Full、Lite 共用包名，只安装其中一版。卸载时移出相应文件夹。
+补丁按 SamScene 2.1.0 的位置制作，针对部分默认地标和叠楼做局部排除。
+若未安装或已停用 SamScene，请同时移出补丁，以免地标缺失。
+补丁不含 SamScene 模型和贴图。不同地景版本或加载顺序可能影响排除效果。
+
+© OpenStreetMap contributors。地理数据、授权和其他来源见随附 SOURCES.md。
+对应的加工数据、源代码及复现说明
+https://github.com/billtt/msfs2024-scenery-shanghai/tree/v0.3.0
